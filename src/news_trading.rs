@@ -78,6 +78,10 @@ pub struct NewsRuleSettingsMyNoSqlEntity {
     // Versions saved before the field existed covered Instant Funding accounts.
     #[serde(default)]
     pub exclude_instant_funding: bool,
+    // Case M: a stop loss or take profit changed in the window counts. Versions saved before the
+    // field existed did not count them.
+    #[serde(default)]
+    pub count_stop_loss_take_profit_changes: bool,
 }
 
 impl NewsRuleSettingsMyNoSqlEntity {
