@@ -82,6 +82,19 @@ pub struct NewsRuleSettingsMyNoSqlEntity {
     // field existed did not count them.
     #[serde(default)]
     pub count_stop_loss_take_profit_changes: bool,
+    // news_trading.InstantFundingAction value. 0 (unspecified) in versions saved before the
+    // Instant Funding rule existed: exclude_instant_funding decides for them.
+    #[serde(default)]
+    pub instant_funding_action: i32,
+    // The Instant Funding window around the release.
+    #[serde(default)]
+    pub instant_funding_before_minutes: i32,
+    #[serde(default)]
+    pub instant_funding_after_minutes: i32,
+    // A position open at the Instant Funding window start is judged held through it this many
+    // seconds after the start; at the window end when None.
+    #[serde(default)]
+    pub instant_funding_held_check_delay_seconds: Option<i32>,
 }
 
 impl NewsRuleSettingsMyNoSqlEntity {
