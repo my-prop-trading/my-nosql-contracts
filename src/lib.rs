@@ -227,3 +227,9 @@ pub mod news_trading;
 
 #[cfg(feature = "news-trading")]
 pub use news_trading::*;
+
+#[cfg(feature = "email-verification-settings")]
+pub mod email_verification_settings;
+
+#[cfg(feature = "email-verification-settings")]
+pub use email_verification_settings::*;

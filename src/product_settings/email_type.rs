@@ -79,6 +79,8 @@ pub enum EmailTypeMyNoSql {
     RptWarning = 68,
     RptWarningShort = 69,
     RptFundedLimit = 70,
+    // PROP25-2928 Email verification: one-time confirmation link.
+    ConfirmEmail = 71,
 }
 
 impl EmailTypeMyNoSql {
@@ -155,6 +157,7 @@ impl EmailTypeMyNoSql {
             Self::RptWarning,
             Self::RptWarningShort,
             Self::RptFundedLimit,
+            Self::ConfirmEmail,
             ];
         return enums;
     }
@@ -232,6 +235,7 @@ impl EmailTypeMyNoSql {
             Self::RptWarning => "RptWarning",
             Self::RptWarningShort => "RptWarningShort",
             Self::RptFundedLimit => "RptFundedLimit",
+            Self::ConfirmEmail => "ConfirmEmail",
         }
     }
 }
@@ -316,6 +320,7 @@ impl From<i32> for EmailTypeMyNoSql {
             68 => EmailTypeMyNoSql::RptWarning,
             69 => EmailTypeMyNoSql::RptWarningShort,
             70 => EmailTypeMyNoSql::RptFundedLimit,
+            71 => EmailTypeMyNoSql::ConfirmEmail,
 
             _ => panic!(
                 "Invalid value '{}' for EmailTypeMyNoSql",
