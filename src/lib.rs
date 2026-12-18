@@ -233,3 +233,9 @@ pub mod email_verification_settings;
 
 #[cfg(feature = "email-verification-settings")]
 pub use email_verification_settings::*;
+
+#[cfg(feature = "unverified-clients")]
+pub mod unverified_client;
+
+#[cfg(feature = "unverified-clients")]
+pub use unverified_client::*;
